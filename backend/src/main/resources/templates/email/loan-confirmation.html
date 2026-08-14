@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmación de Préstamo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { background-color: #ffffff; padding: 30px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header { background-color: #2c3e50; color: #ffffff; padding: 15px 20px; border-radius: 6px 6px 0 0; text-align: center; }
+        .content { padding: 20px 0; color: #333333; line-height: 1.6; }
+        .details-box { background-color: #eef2f7; padding: 15px; border-left: 4px solid #3498db; border-radius: 4px; margin: 15px 0; }
+        .footer { font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Confirmación de Préstamo</h2>
+    </div>
+    <div class="content">
+        <p>Hola <strong th:text="${borrowerName}">Usuario</strong>,</p>
+        <p>Tu préstamo ha sido registrado exitosamente en el sistema de la biblioteca.</p>
+
+        <div class="details-box">
+            <p><strong>Libro:</strong> <span th:text="${bookTitle}">Título del Libro</span></p>
+            <p><strong>Fecha de Préstamo:</strong> <span th:text="${loanDate}">2026-08-14</span></p>
+            <p><strong>Fecha Límite de Entrega:</strong> <span th:text="${dueDate}" style="color: #e74c3c;">2026-08-28</span></p>
+        </div>
+
+        <p>Por favor, asegúrate de devolver el libro antes o en la fecha límite de entrega para evitar sanciones y bloqueos.</p>
+    </div>
+    <div class="footer">
+        <p>Sistema de Gestión de Biblioteca &bull; Mensaje automático</p>
+    </div>
+</div>
+</body>
+</html>

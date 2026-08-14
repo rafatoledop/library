@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recordatorio de Devolución Próxima</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { background-color: #ffffff; padding: 30px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header { background-color: #f39c12; color: #ffffff; padding: 15px 20px; border-radius: 6px 6px 0 0; text-align: center; }
+        .content { padding: 20px 0; color: #333333; line-height: 1.6; }
+        .details-box { background-color: #fef9e7; padding: 15px; border-left: 4px solid #f39c12; border-radius: 4px; margin: 15px 0; }
+        .footer { font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Recordatorio: Préstamo Próximo a Vencer</h2>
+    </div>
+    <div class="content">
+        <p>Hola <strong th:text="${borrowerName}">Usuario</strong>,</p>
+        <p>Te recordamos que el plazo de entrega de tu préstamo vence en <strong>2 días</strong>.</p>
+
+        <div class="details-box">
+            <p><strong>Libro:</strong> <span th:text="${bookTitle}">Título del Libro</span></p>
+            <p><strong>Fecha Límite de Entrega:</strong> <span th:text="${dueDate}">2026-08-16</span></p>
+        </div>
+
+        <p>Te invitamos a realizar la devolución en la biblioteca antes de la fecha límite para mantener tu historial al día y evitar suspensiones.</p>
+    </div>
+    <div class="footer">
+        <p>Sistema de Gestión de Biblioteca &bull; Tarea Programada de Recordatorio</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: library-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: test-db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-testdb}
+      DB_USERNAME: ${DB_USERNAME:-testuser}
+      DB_PASSWORD: ${DB_PASSWORD:-testpassword}
+      SPRING_MAIL_HOST: mailhog
+      SPRING_MAIL_PORT: 1025
+      JWT_SECRET: ${JWT_SECRET:-clave-secreta-para-firmar-tokens-jwt-de-la-biblioteca-2026}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+    depends_on:
+      test-db:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: library-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - library-network
+    restart: unless-stopped
+
+  test-db:
+    image: postgres:16-alpine
+    container_name: test-postgresql-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-testuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-testpassword}
+      POSTGRES_DB: ${POSTGRES_DB:-testdb}
+    ports:
+      - "5435:5432"
+    volumes:
+      - test_db_data:/var/lib/postgresql/data
+    networks:
+      - library-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-testuser} -d ${POSTGRES_DB:-testdb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: test-mailhog
+    platform: linux/amd64
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - library-network
+    restart: unless-stopped
+
+volumes:
+  test_db_data:
+    driver: local
+
+networks:
+  library-network:
+    name: library-network
+    driver: bridge

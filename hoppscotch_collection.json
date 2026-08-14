@@ -1,0 +1,332 @@
+[
+  {
+    "v": 2,
+    "name": "Library Management API",
+    "folders": [
+      {
+        "v": 2,
+        "name": "1. Autenticación",
+        "folders": [],
+        "requests": [
+          {
+            "v": "1",
+            "name": "Registro de Usuario",
+            "method": "POST",
+            "endpoint": "<<baseUrl>>/api/auth/register",
+            "params": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "active": true
+              }
+            ],
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"name\": \"Bibliotecario Test\",\n  \"email\": \"bibliotecario@correo.com\",\n  \"password\": \"password123\",\n  \"role\": \"BIBLIOTECARIO\"\n}"
+            },
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            }
+          },
+          {
+            "v": "1",
+            "name": "Login (Obtener JWT)",
+            "method": "POST",
+            "endpoint": "<<baseUrl>>/api/auth/login",
+            "params": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "active": true
+              }
+            ],
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"email\": \"admin@biblioteca.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            }
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "2. Libros",
+        "folders": [],
+        "requests": [
+          {
+            "v": "1",
+            "name": "Listar todos los libros",
+            "method": "GET",
+            "endpoint": "<<baseUrl>>/api/books",
+            "params": [],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Lookup ISBN en OpenLibrary (Público)",
+            "method": "GET",
+            "endpoint": "<<baseUrl>>/api/books/lookup/9780134685991",
+            "params": [],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "none",
+              "authActive": true
+            }
+          },
+          {
+            "v": "1",
+            "name": "Crear Libro (ADMIN)",
+            "method": "POST",
+            "endpoint": "<<baseUrl>>/api/books",
+            "params": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "active": true
+              }
+            ],
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"title\": \"Effective Java\",\n  \"author\": \"Joshua Bloch\",\n  \"isbn\": \"9780134685991\",\n  \"publicationYear\": 2018,\n  \"coverUrl\": \"https://covers.openlibrary.org/b/id/8091016-L.jpg\",\n  \"subjects\": \"Java, Programming\"\n}"
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Eliminar Libro (ADMIN)",
+            "method": "DELETE",
+            "endpoint": "<<baseUrl>>/api/books/1",
+            "params": [],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "3. Préstamos",
+        "folders": [],
+        "requests": [
+          {
+            "v": "1",
+            "name": "Registrar Préstamo",
+            "method": "POST",
+            "endpoint": "<<baseUrl>>/api/loans",
+            "params": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "active": true
+              }
+            ],
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"bookId\": 1,\n  \"borrowerName\": \"Rafael Toledo\",\n  \"borrowerEmail\": \"rafael@correo.com\"\n}"
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Consultar Mis Préstamos",
+            "method": "GET",
+            "endpoint": "<<baseUrl>>/api/loans/mine",
+            "params": [
+              {
+                "key": "email",
+                "value": "rafael@correo.com",
+                "active": true
+              }
+            ],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Devolver Libro",
+            "method": "PUT",
+            "endpoint": "<<baseUrl>>/api/loans/1/return",
+            "params": [],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "4. Reservas",
+        "folders": [],
+        "requests": [
+          {
+            "v": "1",
+            "name": "Crear Reserva de Libro",
+            "method": "POST",
+            "endpoint": "<<baseUrl>>/api/reservations",
+            "params": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "active": true
+              }
+            ],
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"bookId\": 1,\n  \"waitingEmail\": \"usuario.reserva@correo.com\"\n}"
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Consultar Mis Reservas",
+            "method": "GET",
+            "endpoint": "<<baseUrl>>/api/reservations/mine",
+            "params": [
+              {
+                "key": "email",
+                "value": "usuario.reserva@correo.com",
+                "active": true
+              }
+            ],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Cancelar Reserva",
+            "method": "DELETE",
+            "endpoint": "<<baseUrl>>/api/reservations/1",
+            "params": [],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          }
+        ]
+      },
+      {
+        "v": 2,
+        "name": "5. Administración (ADMIN)",
+        "folders": [],
+        "requests": [
+          {
+            "v": "1",
+            "name": "Estadísticas Globales (Stats)",
+            "method": "GET",
+            "endpoint": "<<baseUrl>>/api/admin/stats",
+            "params": [],
+            "headers": [],
+            "body": {
+              "contentType": null,
+              "body": null
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          },
+          {
+            "v": "1",
+            "name": "Desbloquear Usuario",
+            "method": "POST",
+            "endpoint": "<<baseUrl>>/api/admin/users/1/unblock",
+            "params": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "active": true
+              }
+            ],
+            "body": {
+              "contentType": "application/json",
+              "body": "{\n  \"adminEmail\": \"admin@biblioteca.com\",\n  \"reason\": \"Usuario regularizó sus entregas\"\n}"
+            },
+            "auth": {
+              "authType": "bearer",
+              "authActive": true,
+              "token": "<<token>>"
+            }
+          }
+        ]
+      }
+    ],
+    "requests": [],
+    "auth": {
+      "authType": "none",
+      "authActive": true
+    },
+    "headers": []
+  }
+]

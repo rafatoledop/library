@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Libro Reservado Disponible</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { background-color: #ffffff; padding: 30px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header { background-color: #27ae60; color: #ffffff; padding: 15px 20px; border-radius: 6px 6px 0 0; text-align: center; }
+        .content { padding: 20px 0; color: #333333; line-height: 1.6; }
+        .details-box { background-color: #e8f8f5; padding: 15px; border-left: 4px solid #2ecc71; border-radius: 4px; margin: 15px 0; }
+        .footer { font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>¡Tu libro reservado ya está disponible!</h2>
+    </div>
+    <div class="content">
+        <p>Hola,</p>
+        <p>Te notificamos que el libro que tenías reservado ha sido devuelto y se encuentra listo para ser retirado en la biblioteca.</p>
+
+        <div class="details-box">
+            <p><strong>Libro Disponible:</strong> <span th:text="${bookTitle}">Título del Libro</span></p>
+            <p><strong>Correo del Solicitante:</strong> <span th:text="${waitingEmail}">usuario@correo.com</span></p>
+        </div>
+
+        <p>Por favor acércate a la biblioteca para formalizar tu préstamo a la brevedad.</p>
+    </div>
+    <div class="footer">
+        <p>Sistema de Gestión de Biblioteca &bull; Notificación de Reserva</p>
+    </div>
+</div>
+</body>
+</html>

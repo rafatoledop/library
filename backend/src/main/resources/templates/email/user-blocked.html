@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Aviso de Bloqueo de Cuenta</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { background-color: #ffffff; padding: 30px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header { background-color: #c0392b; color: #ffffff; padding: 15px 20px; border-radius: 6px 6px 0 0; text-align: center; }
+        .content { padding: 20px 0; color: #333333; line-height: 1.6; }
+        .details-box { background-color: #fadbd8; padding: 15px; border-left: 4px solid #e74c3c; border-radius: 4px; margin: 15px 0; }
+        .footer { font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Aviso Importante: Cuenta Bloqueada</h2>
+    </div>
+    <div class="content">
+        <p>Estimado/a <strong th:text="${userName}">Usuario</strong>,</p>
+        <p>Le informamos que su usuario ha sido <strong>bloqueado para solicitar nuevos préstamos</strong> debido a haber acumulado 3 o más entregas fuera de plazo (atrasos).</p>
+
+        <div class="details-box">
+            <p><strong>Atrasos Acumulados:</strong> <span th:text="${lateReturnsCount}">3</span></p>
+            <p><strong>Bloqueado hasta:</strong> <span th:text="${blockedUntil}">2026-08-21</span></p>
+        </div>
+
+        <p>Si requiere asistencia o desea solicitar la regularización de su cuenta, comuníquese con el administrador de la biblioteca.</p>
+    </div>
+    <div class="footer">
+        <p>Sistema de Gestión de Biblioteca &bull; Notificación de Regla de Negocio</p>
+    </div>
+</div>
+</body>
+</html>
